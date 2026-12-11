@@ -13,6 +13,8 @@ const config: ExpoConfig = {
   ios: {
     supportsTablet: true,
     bundleIdentifier: 'com.lpc.owner',
+    // Apple Development team used to sign local device builds (appleveil@gmail.com).
+    appleTeamId: '9MLFNBAVKL',
   },
   android: {
     package: 'com.lpc.owner',
