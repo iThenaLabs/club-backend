@@ -29,7 +29,13 @@ const config: ExpoConfig = {
   web: {
     favicon: './assets/favicon.png',
   },
-  plugins: ['expo-secure-store', '@react-native-community/datetimepicker'],
+  plugins: [
+    'expo-secure-store',
+    '@react-native-community/datetimepicker',
+    // iOS 27 (Xcode 27 SDK) kills apps that don't use the UIKit scene lifecycle at launch.
+    // Expo SDK 58+ does this by default, so this can be removed after upgrading.
+    ['expo-build-properties', { ios: { enableSceneSupport: true } }],
+  ],
 };
 
 export default config;
